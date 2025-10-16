@@ -146,7 +146,7 @@ class MouseSimulatorApp:
         for point in self.points:
             cursor_window = tk.Toplevel(self.root)
             cursor_window.overrideredirect(True)
-            cursor_window.geometry(f"10x10+{point[0]}+{point[1]}")
+            cursor_window.geometry(f"10x10+{int(point[0])}+{int(point[1])}")
             cursor_window.configure(bg='red')
             cursor_window.attributes('-topmost', True)
             self.fake_cursors.append(cursor_window)
@@ -177,7 +177,7 @@ class MouseSimulatorApp:
         for i, point in enumerate(self.points):
             new_x, new_y = point[0] + dx, point[1] + dy
             new_points.append((new_x, new_y))
-            self.fake_cursors[i].geometry(f"+{new_x}+{new_y}")
+            self.fake_cursors[i].geometry(f"+{int(new_x)}+{int(new_y)}")
         self.points = new_points
 
     def on_simulation_click(self, x, y, button, pressed):
